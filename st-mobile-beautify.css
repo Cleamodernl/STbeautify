@@ -1,0 +1,172 @@
+/*
+  SillyTavern mobile UI beautify preset (v3)
+  Style: Swiss Internationalism + dark blue-gray base
+*/
+
+:root {
+  --st-ui-font: "Inter", "Helvetica Neue", "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --st-body-font: "Iowan Old Style", "Palatino Linotype", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+
+  --st-ui-tracking: -0.008em;
+  --st-body-tracking: -0.014em;
+  --st-body-word-spacing: -0.018em;
+
+  --st-quote-text: #00ec89;
+  --st-main-text: #69917e;
+
+  /* gray-black-blue background */
+  --st-bg: #10151d;
+  --st-bg-2: #131b26;
+  --st-panel: #16202e;
+  --st-panel-2: #1a2635;
+  --st-soft: #9aa8bd;
+  --st-head-chip: #1d2a3a;
+
+  --st-gap: 10px;
+  --st-radius: 12px;
+}
+
+/* UI sans-serif and Swiss-like clean geometry */
+html,
+body,
+button,
+input,
+textarea,
+select,
+label,
+.nav,
+.drawer,
+.menu,
+.panel,
+.toast,
+#top-bar,
+#right-nav-panel,
+#left-nav-panel {
+  font-family: var(--st-ui-font) !important;
+  letter-spacing: var(--st-ui-tracking);
+  color: var(--st-soft);
+}
+
+body,
+#bg1,
+#bg2,
+#top-bar,
+#bottom-bar,
+#left-nav-panel,
+#right-nav-panel,
+.drawer-content,
+.panel {
+  background: linear-gradient(180deg, var(--st-bg), var(--st-bg-2)) !important;
+}
+
+/* body text remains serif */
+#chat .mes .mes_text,
+#chat .mes .text,
+#chat .mes .markdown,
+#chat .mes .prose {
+  font-family: var(--st-body-font) !important;
+  color: var(--st-main-text) !important;
+  letter-spacing: var(--st-body-tracking);
+  word-spacing: var(--st-body-word-spacing);
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+/* chat-only message layout */
+#chat .mes {
+  display: grid !important;
+  grid-template-columns: auto 1fr !important;
+  grid-template-areas:
+    "avatar name"
+    "body body" !important;
+  column-gap: 8px;
+  row-gap: 8px;
+  align-items: center !important;
+
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: var(--st-gap) !important;
+  margin: 0 0 10px !important;
+  border: none !important; /* remove message border */
+  border-radius: var(--st-radius);
+  box-sizing: border-box;
+}
+
+/* stronger role distinction without border */
+#chat .mes[is_user="true"],
+#chat .mes.user_mes,
+#chat .mes.is_user {
+  background: linear-gradient(180deg, #142338 0%, #132132 100%) !important;
+}
+
+#chat .mes[is_user="false"],
+#chat .mes:not(.user_mes):not(.is_user) {
+  background: linear-gradient(180deg, var(--st-panel), var(--st-panel-2)) !important;
+}
+
+/* compact horizontal avatar+name head */
+#chat .mes .avatar {
+  grid-area: avatar;
+  width: 40px !important;
+  height: 40px !important;
+  margin: 0 !important;
+  border-radius: 999px;
+}
+
+#chat .mes .name_text,
+#chat .mes .ch_name {
+  grid-area: name;
+  margin: 0 !important;
+  padding: 5px 10px;
+  justify-self: start;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border-radius: 999px;
+  background: var(--st-head-chip);
+  color: #d3dcee;
+  font-weight: 600;
+  line-height: 1;
+}
+
+#chat .mes .mes_text,
+#chat .mes .text {
+  grid-area: body;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* quotes: text color only, NO left bar */
+#chat .mes blockquote,
+#chat .mes .quote,
+#chat .mes q {
+  color: var(--st-quote-text) !important;
+  border-left: none !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+  background: transparent !important;
+}
+
+#chat .mes.narrator .mes_text,
+#chat .mes.system .mes_text,
+#chat .mes .mes_text .narrator {
+  color: color-mix(in srgb, var(--st-main-text) 70%, #8ca29a 30%) !important;
+  opacity: 0.88;
+}
+
+@media (max-width: 900px) {
+  #chat,
+  .chat,
+  #chat .mes {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #chat .mes .mes_text {
+    font-size: 1.02rem;
+  }
+}
